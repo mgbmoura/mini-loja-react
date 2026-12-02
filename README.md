@@ -3,9 +3,9 @@
 Projeto desenvolvido como parte de uma atividade proposta pela formação **+praTI**, implementando a mesma tela de e-commerce em quatro abordagens diferentes de estilização com React e Vite:
 
 1. `01-css-global/` - CSS Global com variáveis CSS
-2. `02-css-modules/` - CSS Modules (`*.module.css`)
-3. `03-tailwind/` - Tailwind CSS (`darkMode: 'class'`)
-4. `04-styled-components/` - `styled-components` com `ThemeProvider` e props
+2. `02-css-modules/` - CSS Modules (`*.module.css`) — [Acessar demo](https://02-css-modules.vercel.app)
+3. `03-tailwind/` - Tailwind CSS (`darkMode: 'class'`) — [Acessar demo](https://03-tailwind.vercel.app)
+4. `04-styled-components/` - `styled-components` com `ThemeProvider` e props — [Acessar demo](https://04-styled-components.vercel.app)
 
 ## O que cada versão implementa
 
