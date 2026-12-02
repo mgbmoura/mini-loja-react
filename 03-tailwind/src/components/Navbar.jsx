@@ -1,6 +1,6 @@
 import { Button } from './Button';
 
-export function Navbar({ theme, onToggleTheme, cartItems = [] }) {
+export function Navbar({ theme, onToggleTheme, cartItems = [], onOpenCart }) {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const isDark = theme === 'dark';
 
@@ -23,9 +23,11 @@ export function Navbar({ theme, onToggleTheme, cartItems = [] }) {
           {isDark ? 'Tema Claro' : 'Tema Escuro'}
         </Button>
 
-        <div
-          className="relative inline-flex items-center justify-center text-brand-red dark:text-brand-yellow"
-          aria-label={`Carrinho com ${cartItemCount} ${cartItemCount === 1 ? 'item' : 'itens'}`}
+        <button
+          type="button"
+          onClick={onOpenCart}
+          className="relative inline-flex items-center justify-center text-brand-red dark:text-brand-yellow bg-transparent border-0 p-1 rounded cursor-pointer transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red dark:focus-visible:ring-brand-yellow"
+          aria-label={`Abrir carrinho com ${cartItemCount} ${cartItemCount === 1 ? 'item' : 'itens'}`}
           aria-live="polite"
         >
           <svg
@@ -47,7 +49,7 @@ export function Navbar({ theme, onToggleTheme, cartItems = [] }) {
               {cartItemCount}
             </span>
           )}
-        </div>
+        </button>
       </div>
     </nav>
   );

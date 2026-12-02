@@ -26,12 +26,27 @@ const Actions = styled.div`
   gap: 1.25rem;
 `;
 
-const CartBadge = styled.div`
+const CartBadge = styled.button`
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: ${({ theme }) => theme.colors.navbarLogo};
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: ${({ theme }) => theme.radii.sm};
+  transition: transform ${({ theme }) => theme.transition};
+
+  &:hover {
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 3px solid ${({ theme }) => theme.colors.focus};
+    outline-offset: 2px;
+  }
 `;
 
 const CartIcon = styled.svg`
@@ -57,7 +72,7 @@ const CartCount = styled.span`
   border: 2px solid ${({ theme }) => theme.colors.navbarBg};
 `;
 
-export function Navbar({ themeName, onToggleTheme, cartItems = [] }) {
+export function Navbar({ themeName, onToggleTheme, cartItems = [], onOpenCart }) {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const isDark = themeName === 'dark';
 
@@ -76,7 +91,9 @@ export function Navbar({ themeName, onToggleTheme, cartItems = [] }) {
         </Button>
 
         <CartBadge
-          aria-label={`Carrinho com ${cartItemCount} ${cartItemCount === 1 ? 'item' : 'itens'}`}
+          type="button"
+          onClick={onOpenCart}
+          aria-label={`Abrir carrinho com ${cartItemCount} ${cartItemCount === 1 ? 'item' : 'itens'}`}
           aria-live="polite"
         >
           <CartIcon

@@ -1,6 +1,6 @@
 import { Button } from './Button';
 
-export function Navbar({ theme, onToggleTheme, cartItems = [] }) {
+export function Navbar({ theme, onToggleTheme, cartItems = [], onOpenCart }) {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const isDark = theme === 'dark';
 
@@ -18,9 +18,11 @@ export function Navbar({ theme, onToggleTheme, cartItems = [] }) {
           {isDark ? 'Tema Claro' : 'Tema Escuro'}
         </Button>
 
-        <div
+        <button
+          type="button"
           className="cart-badge"
-          aria-label={`Carrinho com ${cartItemCount} ${cartItemCount === 1 ? 'item' : 'itens'}`}
+          onClick={onOpenCart}
+          aria-label={`Abrir carrinho com ${cartItemCount} ${cartItemCount === 1 ? 'item' : 'itens'}`}
           aria-live="polite"
         >
           <svg
@@ -38,7 +40,7 @@ export function Navbar({ theme, onToggleTheme, cartItems = [] }) {
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
           </svg>
           {cartItemCount > 0 && <span className="cart-count">{cartItemCount}</span>}
-        </div>
+        </button>
       </div>
     </nav>
   );

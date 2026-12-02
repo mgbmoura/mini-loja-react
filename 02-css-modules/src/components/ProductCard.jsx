@@ -3,7 +3,7 @@ import { formatPrice } from '../data/products';
 import { Button } from './Button';
 import styles from './ProductCard.module.css';
 
-export function ProductCard({ product, onAddToCart }) {
+export function ProductCard({ product, onAddToCart, onBuy }) {
   const [isAdding, setIsAdding] = useState(false);
 
   if (!product) return null;
@@ -64,7 +64,7 @@ export function ProductCard({ product, onAddToCart }) {
         <Button
           variant="outline"
           fullWidth
-          onClick={handleAdd}
+          onClick={() => (onBuy ? onBuy(product) : handleAdd())}
           ariaLabel={`Comprar ${product.title}`}
         >
           Comprar

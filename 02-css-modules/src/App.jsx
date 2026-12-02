@@ -3,6 +3,7 @@ import { fetchProducts } from './data/products';
 import { Navbar } from './components/Navbar';
 import { ProductCard } from './components/ProductCard';
 import { Skeleton } from './components/Skeleton';
+import { Cart } from './components/Cart';
 import styles from './App.module.css';
 
 const THEME_KEY = 'mini-loja-theme-modules';
@@ -19,6 +20,7 @@ export function App() {
   const [theme, setTheme] = useState(getInitialTheme);
   const [products, setProducts] = useState([]);
   const [cartItems, setCartItems] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -55,12 +57,32 @@ export function App() {
     });
   };
 
+  const handleBuy = (productToAdd) => {
+    handleAddToCart(productToAdd);
+    setIsCartOpen(true);
+  };
+
+  const handleUpdateQuantity = (productId, newQuantity) => {
+    if (newQuantity <= 0) {
+      setCartItems((prev) => prev.filter((item) => item.id !== productId));
+      return;
+    }
+    setCartItems((prev) =>
+      prev.map((item) => (item.id === productId ? { ...item, quantity: newQuantity } : item))
+    );
+  };
+
+  const handleRemoveFromCart = (productId) => {
+    setCartItems((prev) => prev.filter((item) => item.id !== productId));
+  };
+
   return (
     <>
       <Navbar
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         cartItems={cartItems}
+        onOpenCart={() => setIsCartOpen(true)}
       />
 
       <main className={styles.grid} aria-label="Lista de produtos" aria-busy={isLoading}>
@@ -71,9 +93,19 @@ export function App() {
                 key={product.id}
                 product={product}
                 onAddToCart={handleAddToCart}
+                onBuy={handleBuy}
               />
             ))}
       </main>
+
+      <Cart
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cartItems={cartItems}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemoveFromCart={handleRemoveFromCart}
+        onCheckout={() => setCartItems([])}
+      />
     </>
   );
 }
