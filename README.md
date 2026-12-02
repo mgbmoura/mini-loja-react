@@ -1,1 +1,29 @@
-# atividade-06-mini-loja-react
+# Mini Loja +praTi - Comparativo de Estilização em React
+
+Implementação da mesma tela da **Mini Loja +praTi** em quatro abordagens de estilização com React e Vite:
+
+1. `01-css-global/` - CSS Global com variáveis CSS
+2. `02-css-modules/` - CSS Modules (`*.module.css`)
+3. `03-tailwind/` - Tailwind CSS (`darkMode: 'class'`)
+4. `04-styled-components/` - `styled-components` com `ThemeProvider` e props
+
+## O que cada versão implementa
+
+- Navbar fixa com logo, alternância de tema claro/escuro persistida em `localStorage` e badge do carrinho
+- Grid responsivo nos breakpoints exatos (`<=480px`: 1 col, `481-768px`: 2 cols, `769-1024px`: 3 cols, `>=1025px`: 4 cols)
+- 6 produtos da FakeStore API (com fallback local), imagem 1:1 com `loading="lazy"`, tag `Novo`/`Promo`, título limitado a 2 linhas, avaliação (`★`) e preço formatado
+- Componente `Button` com variantes `solid`, `outline` e `ghost` + estado `disabled`
+- `Skeleton` de carregamento preservando o layout sem deslocamento
+- Navegação por teclado, `:focus-visible` e atributos `aria-*`
+
+## Como executar qualquer versão
+
+```bash
+cd 01-css-global   # ou 02-css-modules / 03-tailwind / 04-styled-components
+npm install
+npm run dev
+```
+
+## Autor
+
+Marcelo Giulian - [GitHub](https://github.com/mgbmoura) | [LinkedIn](https://www.linkedin.com/in/marcelo-giulian)

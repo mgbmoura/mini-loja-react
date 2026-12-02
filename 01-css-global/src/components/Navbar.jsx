@@ -1,25 +1,45 @@
-import PropTypes from 'prop-types';
+import { Button } from './Button';
 
-export function Navbar({ cartItems = [] }) {
+export function Navbar({ theme, onToggleTheme, cartItems = [] }) {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+  const isDark = theme === 'dark';
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Navegação principal">
       <div className="navbar-logo">Mini Loja +praTi</div>
-      
+
       <div className="navbar-actions">
-        <div className="cart-badge">
-          <span>🛒</span>
-          {cartItemCount > 0 && <div className="cart-count">{cartItemCount}</div>}
+        <Button
+          variant="ghost"
+          onClick={onToggleTheme}
+          ariaLabel={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}
+          ariaPressed={isDark}
+        >
+          {isDark ? 'Tema Claro' : 'Tema Escuro'}
+        </Button>
+
+        <div
+          className="cart-badge"
+          aria-label={`Carrinho com ${cartItemCount} ${cartItemCount === 1 ? 'item' : 'itens'}`}
+          aria-live="polite"
+        >
+          <svg
+            className="cart-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          {cartItemCount > 0 && <span className="cart-count">{cartItemCount}</span>}
         </div>
       </div>
     </nav>
   );
 }
-
-Navbar.propTypes = {
-  cartItems: PropTypes.arrayOf(PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    quantity: PropTypes.number.isRequired,
-  })),
-};

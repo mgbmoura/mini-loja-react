@@ -1,40 +1,78 @@
 import { useState, useEffect } from 'react';
+import { fetchProducts } from './data/products';
 import { Navbar } from './components/Navbar';
-import { ProductGrid } from './components/ProductGrid';
+import { ProductCard } from './components/ProductCard';
+import { Skeleton } from './components/Skeleton';
+
+const THEME_KEY = 'mini-loja-theme-global';
+
+function getInitialTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
 
 export function App() {
+  const [theme, setTheme] = useState(getInitialTheme);
   const [products, setProducts] = useState([]);
   const [cartItems, setCartItems] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    fetch('https://fakestoreapi.com/products')
-      .then(res => res.json())
-      .then(data => setProducts(data))
-      .catch(error => console.error("Erro ao buscar produtos:", error));
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Ignora erro de storage indisponível
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    let active = true;
+    fetchProducts().then((data) => {
+      if (active) {
+        setProducts(data);
+        setIsLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleAddToCart = (productToAdd) => {
-    setCartItems(prevItems => {
-      const existingItem = prevItems.find(item => item.id === productToAdd.id);
-      if (existingItem) {
-        return prevItems.map(item =>
-          item.id === productToAdd.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
+    setCartItems((prevItems) => {
+      const existing = prevItems.find((item) => item.id === productToAdd.id);
+      if (existing) {
+        return prevItems.map((item) =>
+          item.id === productToAdd.id ? { ...item, quantity: item.quantity + 1 } : item
         );
-      } else {
-        return [...prevItems, { ...productToAdd, quantity: 1 }];
       }
+      return [...prevItems, { ...productToAdd, quantity: 1 }];
     });
   };
 
   return (
     <>
-      <Navbar cartItems={cartItems} />
-      <ProductGrid 
-        products={products} 
-        onAddToCart={handleAddToCart} 
+      <Navbar
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        cartItems={cartItems}
       />
+
+      <main className="product-grid" aria-label="Lista de produtos" aria-busy={isLoading}>
+        {isLoading
+          ? Array.from({ length: 6 }, (_, index) => <Skeleton key={index} />)
+          : products.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={handleAddToCart}
+              />
+            ))}
+      </main>
     </>
   );
 }

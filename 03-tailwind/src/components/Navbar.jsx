@@ -1,0 +1,54 @@
+import { Button } from './Button';
+
+export function Navbar({ theme, onToggleTheme, cartItems = [] }) {
+  const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+  const isDark = theme === 'dark';
+
+  return (
+    <nav
+      aria-label="Navegação principal"
+      className="sticky top-0 z-20 bg-brand-yellow dark:bg-[#1e1e1e] px-8 py-4 flex justify-between items-center shadow-sm border-b-[3px] border-brand-red dark:border-brand-redLight"
+    >
+      <div className="text-2xl font-bold text-brand-red dark:text-brand-yellow">
+        Mini Loja +praTi
+      </div>
+
+      <div className="flex items-center gap-5">
+        <Button
+          variant="ghost"
+          onClick={onToggleTheme}
+          ariaLabel={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}
+          ariaPressed={isDark}
+        >
+          {isDark ? 'Tema Claro' : 'Tema Escuro'}
+        </Button>
+
+        <div
+          className="relative inline-flex items-center justify-center text-brand-red dark:text-brand-yellow"
+          aria-label={`Carrinho com ${cartItemCount} ${cartItemCount === 1 ? 'item' : 'itens'}`}
+          aria-live="polite"
+        >
+          <svg
+            className="w-7 h-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          {cartItemCount > 0 && (
+            <span className="absolute -top-2 -right-3 bg-brand-red dark:bg-brand-redLight text-white rounded-full min-w-[22px] h-[22px] px-1.5 inline-flex items-center justify-center text-xs font-bold border-2 border-brand-yellow dark:border-[#1e1e1e]">
+              {cartItemCount}
+            </span>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+}
