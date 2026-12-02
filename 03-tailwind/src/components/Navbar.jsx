@@ -8,6 +8,7 @@ export function Navbar({
   searchTerm,
   onSearchTermChange,
   onSearchSubmit,
+  onGoHome,
 }) {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const isDark = theme === 'dark';
@@ -22,9 +23,13 @@ export function Navbar({
       aria-label="Navegação principal"
       className="sticky top-0 z-20 bg-brand-yellow dark:bg-[#1e1e1e] px-8 py-3.5 flex flex-wrap justify-between items-center gap-4 shadow-sm border-b-[3px] border-brand-red dark:border-brand-redLight"
     >
-      <div className="text-2xl font-bold text-brand-red dark:text-brand-yellow">
+      <button
+        type="button"
+        onClick={onGoHome}
+        className="text-2xl font-bold text-brand-red dark:text-brand-yellow bg-transparent border-0 p-0 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red dark:focus-visible:ring-brand-yellow"
+      >
         Mini Loja +praTi
-      </div>
+      </button>
 
       <form
         onSubmit={handleSubmit}
@@ -41,7 +46,7 @@ export function Navbar({
               onSearchSubmit('');
             }
           }}
-          placeholder="Buscar produtos (ex: phone, laptop, watch)..."
+          placeholder="Buscar produtos (ex: perfume, celular, notebook)..."
           aria-label="Buscar produtos"
           className="flex-1 min-w-0 px-3 py-2 rounded border border-[#dddddd] dark:border-[#333333] bg-white dark:bg-[#121212] text-[#333333] dark:text-[#f1f1f1] text-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red dark:focus-visible:ring-brand-yellow"
         />

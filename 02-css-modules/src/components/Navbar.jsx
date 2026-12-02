@@ -9,6 +9,7 @@ export function Navbar({
   searchTerm,
   onSearchTermChange,
   onSearchSubmit,
+  onGoHome,
 }) {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const isDark = theme === 'dark';
@@ -20,7 +21,9 @@ export function Navbar({
 
   return (
     <nav className={styles.navbar} aria-label="Navegação principal">
-      <div className={styles.logo}>Mini Loja +praTi</div>
+      <button type="button" className={styles.logo} onClick={onGoHome}>
+        Mini Loja +praTi
+      </button>
 
       <form className={styles.search} onSubmit={handleSubmit} role="search">
         <input
@@ -33,7 +36,7 @@ export function Navbar({
               onSearchSubmit('');
             }
           }}
-          placeholder="Buscar produtos (ex: phone, laptop, watch)..."
+          placeholder="Buscar produtos (ex: perfume, celular, notebook)..."
           aria-label="Buscar produtos"
           className={styles.searchInput}
         />

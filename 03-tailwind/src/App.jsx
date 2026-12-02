@@ -88,6 +88,12 @@ export function App() {
     return found ? found.quantity : 0;
   };
 
+  const handleGoHome = () => {
+    setSearchTerm('');
+    loadProducts('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#121212] text-[#333333] dark:text-[#f1f1f1] transition-colors duration-200">
       <Navbar
@@ -98,6 +104,7 @@ export function App() {
         searchTerm={searchTerm}
         onSearchTermChange={setSearchTerm}
         onSearchSubmit={loadProducts}
+        onGoHome={handleGoHome}
       />
 
       {!isLoading && products.length === 0 ? (

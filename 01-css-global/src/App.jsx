@@ -83,6 +83,12 @@ export function App() {
     return found ? found.quantity : 0;
   };
 
+  const handleGoHome = () => {
+    setSearchTerm('');
+    loadProducts('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <>
       <Navbar
@@ -93,6 +99,7 @@ export function App() {
         searchTerm={searchTerm}
         onSearchTermChange={setSearchTerm}
         onSearchSubmit={loadProducts}
+        onGoHome={handleGoHome}
       />
 
       {!isLoading && products.length === 0 ? (

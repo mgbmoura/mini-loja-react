@@ -16,10 +16,21 @@ const Nav = styled.nav`
   border-bottom: 3px solid ${({ theme }) => theme.colors.secondary};
 `;
 
-const Logo = styled.div`
+const Logo = styled.button`
   font-size: 1.5rem;
   font-weight: bold;
   color: ${({ theme }) => theme.colors.navbarLogo};
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid ${({ theme }) => theme.colors.focus};
+    outline-offset: 4px;
+    border-radius: ${({ theme }) => theme.radii.sm};
+  }
 `;
 
 const SearchForm = styled.form`
@@ -129,6 +140,7 @@ export function Navbar({
   searchTerm,
   onSearchTermChange,
   onSearchSubmit,
+  onGoHome,
 }) {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const isDark = themeName === 'dark';
@@ -140,7 +152,9 @@ export function Navbar({
 
   return (
     <Nav aria-label="Navegação principal">
-      <Logo>Mini Loja +praTi</Logo>
+      <Logo type="button" onClick={onGoHome}>
+        Mini Loja +praTi
+      </Logo>
 
       <SearchForm onSubmit={handleSubmit} role="search">
         <SearchInput
@@ -153,7 +167,7 @@ export function Navbar({
               onSearchSubmit('');
             }
           }}
-          placeholder="Buscar produtos (ex: phone, laptop, watch)..."
+          placeholder="Buscar produtos (ex: perfume, celular, notebook)..."
           aria-label="Buscar produtos"
         />
         <SearchButton type="submit">Buscar</SearchButton>
