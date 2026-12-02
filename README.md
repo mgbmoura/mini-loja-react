@@ -1,6 +1,6 @@
 # Mini Loja +praTi - Comparativo de Estilização em React
 
-Implementação da mesma tela da **Mini Loja +praTi** em quatro abordagens de estilização com React e Vite:
+Projeto desenvolvido como parte de uma atividade proposta pela formação **+praTI**, implementando a mesma tela de e-commerce em quatro abordagens diferentes de estilização com React e Vite:
 
 1. `01-css-global/` - CSS Global com variáveis CSS
 2. `02-css-modules/` - CSS Modules (`*.module.css`)
@@ -19,7 +19,8 @@ Implementação da mesma tela da **Mini Loja +praTi** em quatro abordagens de es
 ## Como executar qualquer versão
 
 ```bash
-cd 01-css-global   # ou 02-css-modules / 03-tailwind / 04-styled-components
+git clone https://github.com/mgbmoura/mini-loja-react.git
+cd mini-loja-react/01-css-global   # ou 02-css-modules / 03-tailwind / 04-styled-components
 npm install
 npm run dev
 ```
