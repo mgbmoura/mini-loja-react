@@ -59,10 +59,12 @@ body {
   top: 0;
   z-index: 20;
   background-color: var(--navbar-bg);
-  padding: 1rem 2rem;
+  padding: 0.9rem 2rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   border-bottom: 3px solid var(--secondary-color);
 }
@@ -71,6 +73,101 @@ body {
   font-size: 1.5rem;
   font-weight: bold;
   color: var(--navbar-logo);
+}
+
+.navbar-search {
+  display: flex;
+  flex: 1;
+  max-width: 460px;
+  min-width: 220px;
+  gap: 6px;
+}
+
+.navbar-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--card-background);
+  color: var(--text-color);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.navbar-search-input:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 1px;
+}
+
+.navbar-search-button {
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--secondary-color);
+  background-color: var(--secondary-color);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.navbar-search-button:hover {
+  opacity: 0.9;
+}
+
+.navbar-search-button:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.empty-state {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.card-qty-control {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-color);
+  color: var(--button-text-color);
+  overflow: hidden;
+}
+
+.card-qty-btn {
+  width: 44px;
+  height: 40px;
+  border: none;
+  background-color: transparent;
+  color: var(--button-text-color);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.card-qty-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.card-qty-btn:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: -3px;
+}
+
+.card-qty-value {
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .navbar-actions {

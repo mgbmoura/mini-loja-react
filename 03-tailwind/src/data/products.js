@@ -1,78 +1,84 @@
 const FALLBACK_PRODUCTS = [
   {
     id: 1,
-    title: 'Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops',
-    price: 109.95,
-    rating: { rate: 3.9, count: 120 },
+    title: 'Essence Mascara Lash Princess',
+    price: 9.99,
+    rating: { rate: 4.9, count: 120 },
     tag: 'Novo',
-    image: 'https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg',
+    image: 'https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp',
   },
   {
     id: 2,
-    title: 'Mens Casual Premium Slim Fit T-Shirts',
-    price: 22.3,
-    rating: { rate: 4.1, count: 259 },
+    title: 'Eyeshadow Palette with Mirror',
+    price: 19.99,
+    rating: { rate: 4.5, count: 86 },
     tag: 'Promo',
-    image: 'https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg',
+    image: 'https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp',
   },
   {
     id: 3,
-    title: 'Mens Cotton Jacket',
-    price: 55.99,
-    rating: { rate: 4.7, count: 500 },
+    title: 'Powder Canister',
+    price: 14.99,
+    rating: { rate: 4.6, count: 64 },
     tag: 'Novo',
-    image: 'https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg',
+    image: 'https://cdn.dummyjson.com/product-images/beauty/powder-canister/thumbnail.webp',
   },
   {
     id: 4,
-    title: 'Mens Casual Slim Fit',
-    price: 15.99,
-    rating: { rate: 2.1, count: 430 },
+    title: 'Red Lipstick',
+    price: 12.99,
+    rating: { rate: 4.4, count: 95 },
     tag: 'Promo',
-    image: 'https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg',
+    image: 'https://cdn.dummyjson.com/product-images/beauty/red-lipstick/thumbnail.webp',
   },
   {
     id: 5,
-    title: 'John Hardy Women Legends Naga Gold & Silver Dragon Station Chain Bracelet',
-    price: 695.0,
-    rating: { rate: 4.6, count: 400 },
+    title: 'Calvin Klein CK One',
+    price: 49.99,
+    rating: { rate: 4.8, count: 142 },
     tag: 'Novo',
-    image: 'https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg',
+    image: 'https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/thumbnail.webp',
   },
   {
     id: 6,
-    title: 'Solid Gold Petite Micropave',
-    price: 168.0,
-    rating: { rate: 3.9, count: 70 },
+    title: 'Chanel Coco Noir Eau De',
+    price: 129.99,
+    rating: { rate: 4.7, count: 78 },
     tag: 'Promo',
-    image: 'https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_.jpg',
+    image: 'https://cdn.dummyjson.com/product-images/fragrances/chanel-coco-noir-eau-de/thumbnail.webp',
   },
 ];
 
-export async function fetchProducts() {
-  const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
+export async function fetchProducts(query = '') {
+  const trimmed = query.trim();
+  const url = trimmed
+    ? `https://dummyjson.com/products/search?q=${encodeURIComponent(trimmed)}&limit=12`
+    : 'https://dummyjson.com/products?limit=6';
+
+  const minDelay = new Promise((resolve) => setTimeout(resolve, 450));
   try {
-    const [response] = await Promise.all([
-      fetch('https://fakestoreapi.com/products?limit=6'),
-      minDelay,
-    ]);
+    const [response] = await Promise.all([fetch(url), minDelay]);
     if (!response.ok) throw new Error('Falha ao buscar produtos');
     const data = await response.json();
-    if (!Array.isArray(data) || data.length === 0) return FALLBACK_PRODUCTS;
+    const list = Array.isArray(data?.products) ? data.products : [];
 
-    return data.slice(0, 6).map((item, index) => ({
+    return list.map((item) => ({
       id: item.id,
       title: item.title,
       price: Number(item.price) || 0,
       rating: {
-        rate: item.rating?.rate ?? 4.5,
-        count: item.rating?.count ?? 0,
+        rate: Number(item.rating) || 4.5,
+        count: Array.isArray(item.reviews) ? item.reviews.length : item.stock || 0,
       },
-      tag: index % 2 === 0 ? 'Novo' : 'Promo',
-      image: item.image,
+      tag: Number(item.discountPercentage) >= 10 ? 'Promo' : 'Novo',
+      image: item.thumbnail || (Array.isArray(item.images) ? item.images[0] : ''),
     }));
   } catch {
     await minDelay;
+    if (trimmed) {
+      const term = trimmed.toLowerCase();
+      return FALLBACK_PRODUCTS.filter((p) => p.title.toLowerCase().includes(term));
+    }
     return FALLBACK_PRODUCTS;
   }
 }

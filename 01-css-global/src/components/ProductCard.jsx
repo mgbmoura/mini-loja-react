@@ -1,19 +1,14 @@
-import { useState } from 'react';
 import { formatPrice } from '../data/products';
 import { Button } from './Button';
 
-export function ProductCard({ product, onAddToCart, onBuy }) {
-  const [isAdding, setIsAdding] = useState(false);
-
+export function ProductCard({
+  product,
+  cartQuantity = 0,
+  onAddToCart,
+  onUpdateQuantity,
+  onBuy,
+}) {
   if (!product) return null;
-
-  const handleAdd = () => {
-    setIsAdding(true);
-    onAddToCart(product);
-    setTimeout(() => {
-      setIsAdding(false);
-    }, 300);
-  };
 
   const tagClass =
     product.tag === 'Promo' ? 'product-tag product-tag--promo' : 'product-tag product-tag--new';
@@ -42,26 +37,50 @@ export function ProductCard({ product, onAddToCart, onBuy }) {
           className="product-rating"
           aria-label={`Avaliação ${product.rating.rate.toFixed(1)} de 5`}
         >
-          ★ {product.rating.rate.toFixed(1)} ({product.rating.count} reviews)
+          ★ {product.rating.rate.toFixed(1)}
         </p>
       )}
 
       <p className="product-price">{formatPrice(product.price)}</p>
 
       <div className="product-actions">
-        <Button
-          variant="solid"
-          fullWidth
-          disabled={isAdding}
-          onClick={handleAdd}
-          ariaLabel={`Adicionar ${product.title} ao carrinho`}
-        >
-          {isAdding ? 'Adicionado' : 'Adicionar ao Carrinho'}
-        </Button>
+        {cartQuantity > 0 ? (
+          <div className="card-qty-control" aria-label={`Quantidade de ${product.title} no carrinho`}>
+            <button
+              type="button"
+              className="card-qty-btn"
+              onClick={() => onUpdateQuantity(product.id, cartQuantity - 1)}
+              aria-label={`Diminuir quantidade de ${product.title}`}
+            >
+              -
+            </button>
+            <span className="card-qty-value" aria-live="polite">
+              {cartQuantity}
+            </span>
+            <button
+              type="button"
+              className="card-qty-btn"
+              onClick={() => onUpdateQuantity(product.id, cartQuantity + 1)}
+              aria-label={`Aumentar quantidade de ${product.title}`}
+            >
+              +
+            </button>
+          </div>
+        ) : (
+          <Button
+            variant="solid"
+            fullWidth
+            onClick={() => onAddToCart(product)}
+            ariaLabel={`Adicionar ${product.title} ao carrinho`}
+          >
+            Adicionar ao Carrinho
+          </Button>
+        )}
+
         <Button
           variant="outline"
           fullWidth
-          onClick={() => (onBuy ? onBuy(product) : handleAdd())}
+          onClick={() => onBuy(product)}
           ariaLabel={`Comprar ${product.title}`}
         >
           Comprar

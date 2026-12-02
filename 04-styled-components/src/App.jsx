@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import styled, { ThemeProvider } from 'styled-components';
 import { fetchProducts } from './data/products';
 import { lightTheme, darkTheme } from './styles/theme';
@@ -39,12 +39,22 @@ const Grid = styled.main`
   }
 `;
 
+const EmptyState = styled.main`
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 2rem;
+  text-align: center;
+  color: ${({ theme }) => theme.colors.textMuted};
+  font-size: 1.05rem;
+`;
+
 export function App() {
   const [themeName, setThemeName] = useState(getInitialTheme);
   const [products, setProducts] = useState([]);
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     try {
@@ -54,18 +64,16 @@ export function App() {
     }
   }, [themeName]);
 
-  useEffect(() => {
-    let active = true;
-    fetchProducts().then((data) => {
-      if (active) {
-        setProducts(data);
-        setIsLoading(false);
-      }
-    });
-    return () => {
-      active = false;
-    };
+  const loadProducts = useCallback(async (query = '') => {
+    setIsLoading(true);
+    const data = await fetchProducts(query);
+    setProducts(data);
+    setIsLoading(false);
   }, []);
+
+  useEffect(() => {
+    loadProducts('');
+  }, [loadProducts]);
 
   const handleAddToCart = (productToAdd) => {
     setCartItems((prevItems) => {
@@ -80,7 +88,11 @@ export function App() {
   };
 
   const handleBuy = (productToAdd) => {
-    handleAddToCart(productToAdd);
+    setCartItems((prevItems) => {
+      const existing = prevItems.find((item) => item.id === productToAdd.id);
+      if (existing) return prevItems;
+      return [...prevItems, { ...productToAdd, quantity: 1 }];
+    });
     setIsCartOpen(true);
   };
 
@@ -98,6 +110,11 @@ export function App() {
     setCartItems((prev) => prev.filter((item) => item.id !== productId));
   };
 
+  const getProductQuantity = (productId) => {
+    const found = cartItems.find((item) => item.id === productId);
+    return found ? found.quantity : 0;
+  };
+
   return (
     <ThemeProvider theme={themeName === 'dark' ? darkTheme : lightTheme}>
       <GlobalStyle />
@@ -106,20 +123,31 @@ export function App() {
         onToggleTheme={() => setThemeName((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         cartItems={cartItems}
         onOpenCart={() => setIsCartOpen(true)}
+        searchTerm={searchTerm}
+        onSearchTermChange={setSearchTerm}
+        onSearchSubmit={loadProducts}
       />
 
-      <Grid aria-label="Lista de produtos" aria-busy={isLoading}>
-        {isLoading
-          ? Array.from({ length: 6 }, (_, index) => <Skeleton key={index} />)
-          : products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onAddToCart={handleAddToCart}
-                onBuy={handleBuy}
-              />
-            ))}
-      </Grid>
+      {!isLoading && products.length === 0 ? (
+        <EmptyState>
+          <p>Nenhum produto encontrado para &ldquo;{searchTerm}&rdquo;.</p>
+        </EmptyState>
+      ) : (
+        <Grid aria-label="Lista de produtos" aria-busy={isLoading}>
+          {isLoading
+            ? Array.from({ length: 6 }, (_, index) => <Skeleton key={index} />)
+            : products.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  cartQuantity={getProductQuantity(product.id)}
+                  onAddToCart={handleAddToCart}
+                  onUpdateQuantity={handleUpdateQuantity}
+                  onBuy={handleBuy}
+                />
+              ))}
+        </Grid>
+      )}
 
       <Cart
         isOpen={isCartOpen}

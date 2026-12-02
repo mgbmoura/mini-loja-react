@@ -1,17 +1,57 @@
 import { Button } from './Button';
 
-export function Navbar({ theme, onToggleTheme, cartItems = [], onOpenCart }) {
+export function Navbar({
+  theme,
+  onToggleTheme,
+  cartItems = [],
+  onOpenCart,
+  searchTerm,
+  onSearchTermChange,
+  onSearchSubmit,
+}) {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const isDark = theme === 'dark';
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    onSearchSubmit(searchTerm);
+  };
 
   return (
     <nav
       aria-label="Navegação principal"
-      className="sticky top-0 z-20 bg-brand-yellow dark:bg-[#1e1e1e] px-8 py-4 flex justify-between items-center shadow-sm border-b-[3px] border-brand-red dark:border-brand-redLight"
+      className="sticky top-0 z-20 bg-brand-yellow dark:bg-[#1e1e1e] px-8 py-3.5 flex flex-wrap justify-between items-center gap-4 shadow-sm border-b-[3px] border-brand-red dark:border-brand-redLight"
     >
       <div className="text-2xl font-bold text-brand-red dark:text-brand-yellow">
         Mini Loja +praTi
       </div>
+
+      <form
+        onSubmit={handleSubmit}
+        role="search"
+        className="flex flex-1 max-w-[460px] min-w-[220px] gap-1.5"
+      >
+        <input
+          type="search"
+          value={searchTerm}
+          onChange={(event) => {
+            const value = event.target.value;
+            onSearchTermChange(value);
+            if (value === '') {
+              onSearchSubmit('');
+            }
+          }}
+          placeholder="Buscar produtos (ex: phone, laptop, watch)..."
+          aria-label="Buscar produtos"
+          className="flex-1 min-w-0 px-3 py-2 rounded border border-[#dddddd] dark:border-[#333333] bg-white dark:bg-[#121212] text-[#333333] dark:text-[#f1f1f1] text-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red dark:focus-visible:ring-brand-yellow"
+        />
+        <button
+          type="submit"
+          className="px-3.5 py-2 rounded border-2 border-brand-red dark:border-brand-redLight bg-brand-red dark:bg-brand-redLight text-white text-sm font-bold cursor-pointer hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand-red dark:focus-visible:ring-brand-yellow"
+        >
+          Buscar
+        </button>
+      </form>
 
       <div className="flex items-center gap-5">
         <Button

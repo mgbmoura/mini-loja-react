@@ -92,6 +92,45 @@
   gap: 8px;
 }
 
+.qtyControl {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-color);
+  color: var(--button-text-color);
+  overflow: hidden;
+}
+
+.qtyBtn {
+  width: 44px;
+  height: 40px;
+  border: none;
+  background-color: transparent;
+  color: var(--button-text-color);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.qtyBtn:hover {
+  background-color: var(--primary-hover);
+}
+
+.qtyBtn:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: -3px;
+}
+
+.qtyValue {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;

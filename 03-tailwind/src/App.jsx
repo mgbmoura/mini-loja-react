@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { fetchProducts } from './data/products';
 import { Navbar } from './components/Navbar';
 import { ProductCard } from './components/ProductCard';
@@ -21,6 +21,7 @@ export function App() {
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -36,18 +37,16 @@ export function App() {
     }
   }, [theme]);
 
-  useEffect(() => {
-    let active = true;
-    fetchProducts().then((data) => {
-      if (active) {
-        setProducts(data);
-        setIsLoading(false);
-      }
-    });
-    return () => {
-      active = false;
-    };
+  const loadProducts = useCallback(async (query = '') => {
+    setIsLoading(true);
+    const data = await fetchProducts(query);
+    setProducts(data);
+    setIsLoading(false);
   }, []);
+
+  useEffect(() => {
+    loadProducts('');
+  }, [loadProducts]);
 
   const handleAddToCart = (productToAdd) => {
     setCartItems((prevItems) => {
@@ -62,7 +61,11 @@ export function App() {
   };
 
   const handleBuy = (productToAdd) => {
-    handleAddToCart(productToAdd);
+    setCartItems((prevItems) => {
+      const existing = prevItems.find((item) => item.id === productToAdd.id);
+      if (existing) return prevItems;
+      return [...prevItems, { ...productToAdd, quantity: 1 }];
+    });
     setIsCartOpen(true);
   };
 
@@ -80,6 +83,11 @@ export function App() {
     setCartItems((prev) => prev.filter((item) => item.id !== productId));
   };
 
+  const getProductQuantity = (productId) => {
+    const found = cartItems.find((item) => item.id === productId);
+    return found ? found.quantity : 0;
+  };
+
   return (
     <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#121212] text-[#333333] dark:text-[#f1f1f1] transition-colors duration-200">
       <Navbar
@@ -87,24 +95,35 @@ export function App() {
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         cartItems={cartItems}
         onOpenCart={() => setIsCartOpen(true)}
+        searchTerm={searchTerm}
+        onSearchTermChange={setSearchTerm}
+        onSearchSubmit={loadProducts}
       />
 
-      <main
-        className="grid grid-cols-1 grid2:grid-cols-2 grid3:grid-cols-3 grid4:grid-cols-4 gap-8 p-8 max-w-[1200px] mx-auto"
-        aria-label="Lista de produtos"
-        aria-busy={isLoading}
-      >
-        {isLoading
-          ? Array.from({ length: 6 }, (_, index) => <Skeleton key={index} />)
-          : products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onAddToCart={handleAddToCart}
-                onBuy={handleBuy}
-              />
-            ))}
-      </main>
+      {!isLoading && products.length === 0 ? (
+        <main className="max-w-[1200px] mx-auto my-12 p-8 text-center text-[#666666] dark:text-[#bdbdbd] text-lg">
+          <p>Nenhum produto encontrado para &ldquo;{searchTerm}&rdquo;.</p>
+        </main>
+      ) : (
+        <main
+          className="grid grid-cols-1 grid2:grid-cols-2 grid3:grid-cols-3 grid4:grid-cols-4 gap-8 p-8 max-w-[1200px] mx-auto"
+          aria-label="Lista de produtos"
+          aria-busy={isLoading}
+        >
+          {isLoading
+            ? Array.from({ length: 6 }, (_, index) => <Skeleton key={index} />)
+            : products.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  cartQuantity={getProductQuantity(product.id)}
+                  onAddToCart={handleAddToCart}
+                  onUpdateQuantity={handleUpdateQuantity}
+                  onBuy={handleBuy}
+                />
+              ))}
+        </main>
+      )}
 
       <Cart
         isOpen={isCartOpen}

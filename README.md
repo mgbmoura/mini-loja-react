@@ -9,9 +9,9 @@ Implementação da mesma tela da **Mini Loja +praTi** em quatro abordagens de es
 
 ## O que cada versão implementa
 
-- Navbar fixa com logo, alternância de tema claro/escuro persistida em `localStorage` e badge do carrinho
+- Navbar fixa com logo, busca de produtos em tempo real, alternância de tema claro/escuro persistida em `localStorage` e carrinho interativo
 - Grid responsivo nos breakpoints exatos (`<=480px`: 1 col, `481-768px`: 2 cols, `769-1024px`: 3 cols, `>=1025px`: 4 cols)
-- 6 produtos da FakeStore API (com fallback local), imagem 1:1 com `loading="lazy"`, tag `Novo`/`Promo`, título limitado a 2 linhas, avaliação (`★`) e preço formatado
+- Produtos da DummyJSON API (busca via `/products/search?q=...` e fallback local), imagem 1:1 com `loading="lazy"`, tag `Novo`/`Promo`, título limitado a 2 linhas, avaliação (`★`), preço formatado e seletor de quantidade `- / +` direto no card e no modal do carrinho
 - Componente `Button` com variantes `solid`, `outline` e `ghost` + estado `disabled`
 - `Skeleton` de carregamento preservando o layout sem deslocamento
 - Navegação por teclado, `:focus-visible` e atributos `aria-*`

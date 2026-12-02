@@ -1,13 +1,46 @@
 import { Button } from './Button';
 import styles from './Navbar.module.css';
 
-export function Navbar({ theme, onToggleTheme, cartItems = [], onOpenCart }) {
+export function Navbar({
+  theme,
+  onToggleTheme,
+  cartItems = [],
+  onOpenCart,
+  searchTerm,
+  onSearchTermChange,
+  onSearchSubmit,
+}) {
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const isDark = theme === 'dark';
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    onSearchSubmit(searchTerm);
+  };
 
   return (
     <nav className={styles.navbar} aria-label="Navegação principal">
       <div className={styles.logo}>Mini Loja +praTi</div>
+
+      <form className={styles.search} onSubmit={handleSubmit} role="search">
+        <input
+          type="search"
+          value={searchTerm}
+          onChange={(event) => {
+            const value = event.target.value;
+            onSearchTermChange(value);
+            if (value === '') {
+              onSearchSubmit('');
+            }
+          }}
+          placeholder="Buscar produtos (ex: phone, laptop, watch)..."
+          aria-label="Buscar produtos"
+          className={styles.searchInput}
+        />
+        <button type="submit" className={styles.searchButton}>
+          Buscar
+        </button>
+      </form>
 
       <div className={styles.actions}>
         <Button
